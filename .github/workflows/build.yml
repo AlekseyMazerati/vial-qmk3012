@@ -3,18 +3,17 @@ on: [workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/qmk/qmk_cli
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - name: Configure and Compile
+      - name: Install toolchain and QMK
         run: |
-          git config --global --add safe.directory $(pwd)
-          qmk config user.qmk_home=$(pwd)
-          qmk lint -kb blender_macropad -km vial || true
-          make blender_macropad:vial
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
+          python3 -m pip install -r requirements.txt
+      - name: Compile
+        run: make blender_macropad:vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:

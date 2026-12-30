@@ -3,22 +3,15 @@ on: [workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: vialkb/qmk_firmware:latest
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - name: Install toolchain and QMK
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi python3-pip
-          python3 -m pip install --break-system-packages -r requirements.txt
-          python3 -m pip install --break-system-packages "milc<1.9" qmk==1.1.5
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
       - name: Compile
-        env:
-          QMK_HOME: ${{ github.workspace }}
         run: |
-          qmk config user.qmk_home="$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           make blender_macropad:vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4

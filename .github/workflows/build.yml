@@ -15,9 +15,13 @@ jobs:
           echo "$HOME/.local/bin" >> $GITHUB_PATH
       - name: Compile
         run: |
-          python3 -m json.tool keyboards/blender_macropad/keyboard.json > /dev/null
-          python3 -m json.tool keyboards/blender_macropad/keymaps/vial/vial.json > /dev/null
-          qmk compile -kb blender_macropad -km vial
+          rm -rf keyboards/handwired/onekey/keymaps/vial
+          mkdir -p keyboards/handwired/onekey/keymaps/vial
+          cp keyboards/blender_macropad/keyboard.json keyboards/handwired/onekey/rp2040/keyboard.json
+          cp keyboards/blender_macropad/rules.mk keyboards/handwired/onekey/rp2040/rules.mk
+          cp keyboards/blender_macropad/config.h keyboards/handwired/onekey/rp2040/config.h
+          cp keyboards/blender_macropad/keymaps/vial/* keyboards/handwired/onekey/keymaps/vial/
+          make handwired/onekey/rp2040:vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:

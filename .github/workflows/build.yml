@@ -4,15 +4,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: vialkb/qmk_firmware:latest
+      image: ghcr.io/qmk/qmk_cli
     steps:
+      - name: Disable git safe directory checks
+        run: git config --global --add safe.directory '*'
       - uses: actions/checkout@v4
         with:
           submodules: recursive
       - name: Compile
-        run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          make blender_macropad:vial
+        run: qmk compile -kb blender_macropad -km vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:

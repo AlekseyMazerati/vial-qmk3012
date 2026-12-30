@@ -8,10 +8,7 @@ jobs:
         with:
           submodules: recursive
       - name: Setup QMK
-        run: |
-          python3 -m pip install qmk
-          qmk config user.qmk_home=$(pwd)
-          qmk setup -y -H $(pwd)
+        run: python3 -m pip install -r requirements.txt
       - name: Compile
         run: make blender_macropad:vial
       - name: Upload UF2

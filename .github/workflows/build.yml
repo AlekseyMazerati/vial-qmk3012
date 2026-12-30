@@ -13,7 +13,7 @@ jobs:
         run: |
           git config --global --add safe.directory $(pwd)
           qmk config user.qmk_home=$(pwd)
-          ls -laR keyboards/blender_macropad
+          qmk lint -kb blender_macropad -km vial || true
           make blender_macropad:vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4

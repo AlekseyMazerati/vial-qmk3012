@@ -11,7 +11,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
-          python3 -m pip install -r requirements.txt
+          python3 -m pip install --break-system-packages qmk -r requirements.txt
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
       - name: Compile
         run: make blender_macropad:vial
       - name: Upload UF2

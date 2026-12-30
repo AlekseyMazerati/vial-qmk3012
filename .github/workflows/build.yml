@@ -11,8 +11,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - name: Compile
-        run: qmk compile -kb blender_macropad -km vial
+      - name: Configure and Compile
+        run: |
+          qmk config user.qmk_home=$(pwd)
+          qmk compile -kb blender_macropad -km vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:

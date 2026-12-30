@@ -9,8 +9,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - name: Compile
-        run: make blender_macropad:vial
+      - name: Configure and Compile
+        run: |
+          git config --global --add safe.directory $(pwd)
+          qmk config user.qmk_home=$(pwd)
+          ls -laR keyboards/blender_macropad
+          make blender_macropad:vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:

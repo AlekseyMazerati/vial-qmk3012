@@ -10,18 +10,16 @@ jobs:
       - name: Install toolchain and QMK
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
-          python3 -m pip install --break-system-packages qmk -r requirements.txt
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi python3-pip
+          python3 -m pip install --break-system-packages -r requirements.txt
+          python3 -m pip install --break-system-packages qmk==1.1.5
           echo "$HOME/.local/bin" >> $GITHUB_PATH
       - name: Compile
+        env:
+          QMK_HOME: ${{ github.workspace }}
         run: |
-          rm -rf keyboards/handwired/onekey/keymaps/vial
-          mkdir -p keyboards/handwired/onekey/keymaps/vial
-          cp keyboards/blender_macropad/keyboard.json keyboards/handwired/onekey/rp2040/keyboard.json
-          cp keyboards/blender_macropad/rules.mk keyboards/handwired/onekey/rp2040/rules.mk
-          cp keyboards/blender_macropad/config.h keyboards/handwired/onekey/rp2040/config.h
-          cp keyboards/blender_macropad/keymaps/vial/* keyboards/handwired/onekey/keymaps/vial/
-          make handwired/onekey/rp2040:vial
+          qmk config user.qmk_home="$GITHUB_WORKSPACE"
+          make blender_macropad:vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:

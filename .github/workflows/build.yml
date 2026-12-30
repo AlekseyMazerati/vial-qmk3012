@@ -13,7 +13,7 @@ jobs:
           qmk config user.qmk_home=$(pwd)
           qmk setup -y -H $(pwd)
       - name: Compile
-        run: qmk compile -kb blender_macropad -km vial
+        run: make blender_macropad:vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:

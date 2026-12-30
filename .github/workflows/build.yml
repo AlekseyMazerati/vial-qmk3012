@@ -10,7 +10,8 @@ jobs:
       - name: Setup QMK
         run: |
           python3 -m pip install qmk
-          qmk setup -y
+          qmk config user.qmk_home=$(pwd)
+          qmk setup -y -H $(pwd)
       - name: Compile
         run: qmk compile -kb blender_macropad -km vial
       - name: Upload UF2

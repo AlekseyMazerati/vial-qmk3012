@@ -13,9 +13,11 @@ jobs:
           sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi
           python3 -m pip install --break-system-packages qmk -r requirements.txt
           echo "$HOME/.local/bin" >> $GITHUB_PATH
-          $HOME/.local/bin/qmk config user.qmk_home=$(pwd)
       - name: Compile
-        run: make blender_macropad:vial
+        run: |
+          python3 -m json.tool keyboards/blender_macropad/keyboard.json > /dev/null
+          python3 -m json.tool keyboards/blender_macropad/keymaps/vial/vial.json > /dev/null
+          qmk compile -kb blender_macropad -km vial
       - name: Upload UF2
         uses: actions/upload-artifact@v4
         with:
